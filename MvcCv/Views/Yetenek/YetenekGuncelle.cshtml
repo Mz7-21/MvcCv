@@ -1,0 +1,22 @@
+﻿@model MvcCv.Models.Entity.TblYetenekler
+@{
+    ViewBag.Title = "YetenekGuncelle";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<br />
+<h4>Yetenek Düzenleme Sayfası</h4>
+<br />
+<form class="form-group" method="post">
+    @Html.Label("Yetenek ID")
+        @Html.TextBoxFor(x => x.Id, new { @class = "form-control", @readonly = "readonly" })
+        <br />
+    @Html.Label("Yetenek")
+    @Html.TextBoxFor(x => x.Yetenek, new { @class = "form-control", @placeholder = "Yetenek" })
+    <br />
+    @Html.Label("Oran")
+    @Html.TextBoxFor(x => x.oran, new { @class = "form-control", @placeholder = "Oran" })
+    <br />
+
+    <button class="btn btn-outline-success">Düzenle</button>
+</form>

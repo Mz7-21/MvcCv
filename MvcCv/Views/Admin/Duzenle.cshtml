@@ -1,0 +1,24 @@
+﻿@model MvcCv.Models.Entity.TblAdmin
+@{
+    ViewBag.Title = "Duzenle";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<br />
+<h4>Şifre Düzenleme Sayfası</h4>
+<br />
+<form class="form-group" method="post">
+    @Html.Label("Kullanıcı ID")
+    @Html.TextBoxFor(x => x.Id, new { @class = "form-control", @readonly = "readonly" })
+    <br />
+    @Html.Label("Kullanıcı Adı")
+    @Html.TextBoxFor(x => x.KullaniciAdi, new { @class = "form-control", @placeholder = "Kullanıcı Adı Güncelle" })
+    <br />
+    @Html.Label("Alt Başlık")
+    @Html.TextBoxFor(x => x.Sifre, new { @class = "form-control", @placeholder = "Şifre Güncelle" })
+    <br />
+    
+    <button class="btn btn-outline-info">Düzenle</button>
+</form>
+
+

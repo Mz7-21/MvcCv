@@ -1,0 +1,39 @@
+﻿@model MvcCv.Models.Entity.TblEgitimler
+@{
+    ViewBag.Title = "EgitimEkle";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<br />
+<h4>Yeni Eğitim Ekleme Sayfası</h4>
+<br />
+<form class="form-group" method="post">
+  
+    @Html.Label("Başlık")
+    @Html.TextBoxFor(x => x.Baslik, new { @class = "form-control", @placeholder = "Eğitim Adı" })
+    @Html.ValidationMessageFor(x => x.Baslik, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("Alt Başlık1")
+    @Html.TextBoxFor(x => x.AltBaslik1, new { @class = "form-control", @placeholder = "Alt Başlık" })
+    @Html.ValidationMessageFor(x => x.AltBaslik1, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("Alt Başlık2")
+    @Html.TextBoxFor(x => x.AltBaslik2, new { @class = "form-control", @placeholder = "Alt Başlık" })
+
+    <br />
+    @Html.Label("GNO")
+    @Html.TextBoxFor(x => x.GNO, new { @class = "form-control", @placeholder = "Gno" })
+    @Html.ValidationMessageFor(x => x.GNO, "", new { @style = "color:Blue" })
+    <br />
+    @Html.Label("Tarih")
+    @Html.TextBoxFor(x => x.Tarih, new { @class = "form-control", @placeholder = "Tarih" })
+    @Html.ValidationMessageFor(x => x.Tarih, "", new { @class = "text-danger" })
+    <br />
+
+
+    <button class="btn btn-outline-info">Ekle</button>
+</form>
+
+
+

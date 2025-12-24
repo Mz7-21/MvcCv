@@ -1,0 +1,105 @@
+﻿@using MvcCv.Models.Entity
+@model List<TblYetenekler>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+@{string renk = "" ;}
+@{string renk2 = "" ;}
+<!DOCTYPE html>
+<html>
+
+<body class="hold-transition sidebar-mini">
+    <div class="wrapper">
+        <!-- Navbar -->
+        <!-- /.navbar -->
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Yetenek Listem</h3>
+                            </div>
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <a href="/Yetenek/YetenekEkle/" class="btn btn-outline-info">Yeni Yetenek Ekle</a>
+                                <br /><br />
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 10px">#</th>
+                                            <th>Task</th>
+                                            <th>Derece</th>
+                                            <th style="width: 40px">Oran</th>
+                                            <th>Sil</th>
+                                            <th>Düzenle</th>
+                                            
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model)
+                                        {
+                                            if (item.oran >= 0 && item.oran <= 50)
+                                            {
+                                                renk = "progress-bar bg-danger";
+                                                renk2 = "badge bg-danger";
+                                            }
+                                            if (item.oran >= 51 && item.oran <= 70)
+                                            {
+                                                renk = "progress-bar bg-warning";
+                                                renk2 = "badge bg-warning";
+                                            }
+                                            if (item.oran >= 71 && item.oran <= 84)
+                                            {
+                                                renk = "progress-bar bg-primary";
+                                                renk2 = "badge bg-primary";
+                                            }
+                                            if (item.oran >= 85 && item.oran <= 100)
+                                            {
+                                                renk = "progress-bar bg-success";
+                                                renk2 = "badge bg-success";
+                                            }
+                                            <tr>
+
+                                                <td>@item.Id</td>
+                                                <td>@item.Yetenek</td>
+                                                <td>
+                                                    <div class="progress progress-xs">
+                                                        <div class="@renk" style="width: @item.oran%"></div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="@renk2">@item.oran%</span></td>
+                                                <td>
+                                                    <a href="/Yetenek/YetenekSil/@item.Id" class="btn btn-outline-danger">
+                                                        <i class="fas fa-trash"></i>
+                                                        Sil
+                                                    </a></td>
+                                                   <td> <a href="/Yetenek/YetenekGuncelle/@item.Id" class="btn btn-outline-info btn-sm">
+                                                    <i class="fas fa-pencil-alt"></i>Düzenle</a>
+                                                </td>
+
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- /.card-body -->
+
+                        </div>
+                        <!-- /.card -->
+                        <!-- /.card -->
+                    </div>
+                    <!-- /.col -->
+                    <!-- /.col -->
+                </div>
+
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+</body>
+</html>
+

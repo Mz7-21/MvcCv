@@ -1,0 +1,25 @@
+﻿@model MvcCv.Models.Entity.TblHobiler
+@{
+    ViewBag.Title = "HobiGetir";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<br />
+<h4>Hobi Düzenleme Sayfası</h4>
+<br />
+<form class="form-group" method="post">
+    @Html.Label("Hobi ")
+    @Html.TextBoxFor(x => x.Aciklama1, new { @class = "form-control", @placeholder = "Hobi" })
+    <br />
+    @Html.Label("Detay")
+    @Html.TextBoxFor(x => x.Aciklama2, new { @class = "form-control", @placeholder = "Detay" })
+    <br />
+
+
+    <button class="btn btn-outline-success">Düzenle</button>
+    </form>
+
+
+
+
